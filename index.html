@@ -73,8 +73,6 @@
   </script>
 
   <!-- Preconnect for performance -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <!-- Preload LCP hero image (AVIF) -->
   <link rel="preload" as="image" href="img/hero/hero-1600.avif"
         imagesrcset="img/hero/hero-600.avif 600w,
@@ -1909,6 +1907,18 @@ MOBILE
 }
 
 
+
+/* Skip render work for below-fold sections until near viewport */
+#youtube-short,
+#feature,
+#services,
+#contact,
+#map,
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
+}
+
 </style>
 
 </head>
@@ -3180,7 +3190,7 @@ MOBILE
     if (!textEl) return;
 
     function run() {
-      fetch('reviews.json?_=' + Date.now(), { cache: 'no-store' })
+      fetch('reviews.json', { cache: 'force-cache' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) {
           if (!data) return;

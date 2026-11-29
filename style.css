@@ -1744,3 +1744,15 @@ MOBILE
 
 }
 
+
+
+/* Skip render work for below-fold sections until near viewport */
+#youtube-short,
+#feature,
+#services,
+#contact,
+#map,
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
+}
